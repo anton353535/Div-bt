@@ -1,0 +1,99 @@
+{
+  "market": {
+    "mode": "custom",
+    "symbols": ["btc_usdt", "eth_usdt", "sol_usdt",
+        "vvv_usdt",
+        "bch_usdt",
+        "ada_usdt",
+        "zec_usdt",
+        "aave_usdt",
+		"link_usdt",
+		"bnb_usdt",
+		"btw_usdt",
+		"evaa_usdt",
+		"river_usdt",
+		"fight_usdt",
+		"1000pepe_usdt",
+		"doge_usdt",
+		"xrp_usdt",
+		"hype_usdt",
+		"predict_usdt",
+		"hype_usdt",
+		"eden_usdt",
+		"power_usdt",
+		"ace_usdt",
+		"apt_usdt",
+		"giggle_usdt",
+        "chip_usdt"],
+    "exclude": [],
+    "max_symbols": 100,
+    "min_turnover_usdt": 0,
+    "refresh_minutes": 60,
+    "timeframes": ["15m", "30m", "1h", "4h", "1d"]
+  },
+  "indicators": {
+    "rsi_enabled": true,
+    "rsi_period": 14,
+    "macd_enabled": true,
+    "macd_fast": 12,
+    "macd_slow": 26,
+    "macd_signal": 9,
+    "macd_source": "line"
+  },
+  "divergence": {
+    "pivot_left": 3,
+    "pivot_right": 3,
+    "min_bars": 5,
+    "max_bars": 60,
+    "min_price_change_percent": 0,
+    "min_rsi_change": 0,
+    "min_macd_change": 0,
+    "combined_enabled": true
+  },
+  "notifications": {
+    "enabled": true,
+    "volume": 30,
+    "combined_only_sound_on_match": true,
+    "rsi": {
+      "regular_bullish": true, "regular_bearish": true,
+      "hidden_bullish": true, "hidden_bearish": true
+    },
+    "macd": {
+      "regular_bullish": true, "regular_bearish": true,
+      "hidden_bullish": true, "hidden_bearish": true
+    },
+    "combined": {
+      "regular_bullish": true, "regular_bearish": true,
+      "hidden_bullish": true, "hidden_bearish": true
+    },
+    "sounds": {
+      "rsi": {"wav": "", "frequency_hz": 660, "duration_ms": 220, "repeat": 1},
+      "macd": {"wav": "", "frequency_hz": 880, "duration_ms": 220, "repeat": 1},
+      "combined": {"wav": "", "frequency_hz": 1100, "duration_ms": 300, "repeat": 3}
+    },
+    "sound_queue_limit": 100,
+    "max_alert_age_minutes": 60
+  },
+  "network": {
+    "history_limit": 300,
+    "requests_per_second": 8,
+    "http_concurrency": 6,
+    "http_timeout_seconds": 20,
+    "retry_seconds": 15,
+    "close_grace_seconds": 3,
+    "rest_fallback_seconds": 15,
+    "ws_channels_per_connection": 50,
+    "ws_subscribe_batch": 20,
+    "ws_heartbeat_seconds": 15,
+    "ws_timeout_seconds": 45,
+    "ws_reconnect_seconds": 10
+  },
+  "storage": {
+    "directory": "data",
+    "log_days": 7,
+    "signal_history_days": 7,
+    "catchup_minutes": 1440,
+    "log_level": "INFO",
+    "console_utc": false
+  }
+}

@@ -1,0 +1,17 @@
+2026-12-14 17:33:46,621 | INFO | WS: сжатие согласовано; каналов 1
+2026-12-14 17:38:49,524 | INFO | Мониторинг: 25 пар, 150 потоков, 3 WS-соединений. Прогрев по REST...
+2026-12-14 17:38:49,525 | INFO | Пары: btc_usdt, eth_usdt, sol_usdt, vvv_usdt, bch_usdt, ada_usdt, zec_usdt, aave_usdt, link_usdt, bnb_usdt, btw_usdt, evaa_usdt, river_usdt, fight_usdt, 1000pepe_usdt, doge_usdt, xrp_usdt, hype_usdt, predict_usdt, eden_usdt, power_usdt, ace_usdt, apt_usdt, giggle_usdt, chip_usdt
+2026-12-14 17:38:50,121 | INFO | WS: сжатие согласовано; каналов 50
+2026-12-14 17:38:50,133 | INFO | WS: сжатие согласовано; каналов 50
+2026-12-14 17:38:50,137 | INFO | WS: сжатие согласовано; каналов 50
+2026-12-14 20:54:27,631 | WARNING | WS отключён (50 каналов): ; REST продолжает работу
+2026-12-14 20:54:27,663 | WARNING | WS отключён (50 каналов): ; REST продолжает работу
+2026-12-14 20:54:27,667 | WARNING | WS отключён (50 каналов): ; REST продолжает работу
+2026-12-14 20:54:38,301 | INFO | WS: сжатие согласовано; каналов 50
+2026-12-14 20:54:38,304 | INFO | WS: сжатие согласовано; каналов 50
+2026-12-14 20:54:38,313 | INFO | WS: сжатие согласовано; каналов 50
+2026-12-14 22:26:51,182 | INFO | Мониторинг: 25 пар, 125 потоков, 3 WS-соединений. Прогрев по REST...
+2026-12-14 22:26:51,184 | INFO | Пары: btc_usdt, eth_usdt, sol_usdt, vvv_usdt, bch_usdt, ada_usdt, zec_usdt, aave_usdt, link_usdt, bnb_usdt, btw_usdt, evaa_usdt, river_usdt, fight_usdt, 1000pepe_usdt, doge_usdt, xrp_usdt, hype_usdt, predict_usdt, eden_usdt, power_usdt, ace_usdt, apt_usdt, giggle_usdt, chip_usdt
+2026-12-14 22:26:51,802 | INFO | WS: сжатие согласовано; каналов 50
+2026-12-14 22:26:51,812 | INFO | WS: сжатие согласовано; каналов 50
+2026-12-14 22:26:51,835 | INFO | WS: сжатие согласовано; каналов 25

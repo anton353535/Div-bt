@@ -1,0 +1,63 @@
+﻿ОТЧЁТ О ПРОВЕРКЕ XT FUTURES DIVERGENCE BOT 1.0
+=============================================
+Дата: 14.12.2026
+Целевая среда: Windows 10 x64, CPython 3.14.11.
+Фактическая среда выполнения тестов: Linux, CPython 3.13.5, websockets 16.0.
+
+Проверено:
+- Синтаксическая компиляция всех Python-модулей: OK.
+- Импорт всех модулей через main.py, чтение config.json, проверка типов,
+  зависимостей настроек, генерация трёх WAV и версия websockets: OK.
+- 17 автоматических тестов unittest: 17 PASS, 0 FAIL.
+- RSI Wilder: эталонный числовой пример, растущий/падающий/плоский ряд.
+- MACD: аналитически проверяемый линейный ряд, EMA и прогрев signal.
+- Четыре вида дивергенции, пороги, строгий Pivot, задержка подтверждения.
+- Независимость индикаторов, combined, исключение повторной свечи и разрывы.
+- REST: сортировка, дедупликация, отбрасывание открытой свечи, рейтинг оборота.
+- SQLite: история, уникальные ключи при повторном открытии базы, watermark,
+  catchup после рестарта (с подставленным результатом движка), CSV, очистка.
+- Очистка дневных технических логов, амплитуда WAV, фильтр звуков совпадения.
+- Реальный локальный WebSocket: permessage-deflate, SUBSCRIBE, текстовые
+  ping/pong, получение события свечи, отклонение соединения без сжатия.
+
+НЕ ПРОВЕРЕНО:
+- Реальные ответы XT Futures, live-подписки, доступность конкретных контрактов,
+  поведение при 100 монетах и фактические лимиты сервера. В среде проверки
+  DNS fapi.xt.com недоступен (curl: Could not resolve host). Реализация сверена
+  с официальной документацией XT и открытым примером старого бота.
+- Фактическое выполнение на Windows 10 и CPython 3.14.11. Документация
+  websockets 16.0 подтверждает совместимость с Python 3.14; проект не использует
+  сторонние численные библиотеки. Однако это не заменяет тест на целевом ПК.
+- Воспроизведение через Windows winsound и звуковое устройство пользователя.
+- Полная торговая валидация алгоритма на исторических данных XT; тесты проверяют
+  математическую логику, а не эффективность сигналов как торговой стратегии.
+
+ЦЕЛЕВАЯ ПРОВЕРКА:
+1. install.bat — установка в изолированное окружение, локальные тесты.
+2. check_xt.bat — REST всех выбранных ТФ и WS handshake + получение свечи.
+3. test_sound.bat — звук и громкость Windows.
+4. start.bat — сначала custom, затем all с постепенно растущим лимитом.
+
+ПОЛНЫЙ ВЫВОД UNITTEST:
+test_bootstrap_no_historical_replay (test_bot.DataTests.test_bootstrap_no_historical_replay) ... ok
+test_closed_only (test_bot.DataTests.test_closed_only) ... ok
+test_combined_sound_filter (test_bot.DataTests.test_combined_sound_filter) ... ok
+test_log_cleanup (test_bot.DataTests.test_log_cleanup) ... ok
+test_pairs_and_turnover (test_bot.DataTests.test_pairs_and_turnover) ... ok
+test_response_and_config (test_bot.DataTests.test_response_and_config) ... ok
+test_restart_catchup_and_watermark (test_bot.DataTests.test_restart_catchup_and_watermark) ... ok
+test_sound_volume (test_bot.DataTests.test_sound_volume) ... ok
+test_sqlite_restart_and_retention (test_bot.DataTests.test_sqlite_restart_and_retention) ... ok
+test_all_four_kinds (test_bot.MathTests.test_all_four_kinds) ... ok
+test_combined_and_independent (test_bot.MathTests.test_combined_and_independent) ... ok
+test_macd_linear (test_bot.MathTests.test_macd_linear) ... ok
+test_pivot_and_plateau (test_bot.MathTests.test_pivot_and_plateau) ... ok
+test_rsi (test_bot.MathTests.test_rsi) ... ok
+test_streaming_confirmation_no_duplicates_and_gap (test_bot.MathTests.test_streaming_confirmation_no_duplicates_and_gap) ... ok
+test_compressed_session_and_heartbeat (test_bot.WebsocketTests.test_compressed_session_and_heartbeat) ... ok
+test_reject_uncompressed_session (test_bot.WebsocketTests.test_reject_uncompressed_session) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.092s
+
+OK
